@@ -1,0 +1,44 @@
+# ---- Biometric / personal data (NEVER commit) ----
+baza_real/
+nomlangan/
+person_id_*
+*_embeddings*.csv
+*.jpg
+*.jpeg
+*.png
+!results/*.png            # allow result figures only if you add them explicitly
+
+# ---- Datasets (licensing + size) ----
+data/
+AMI_Ear_Database/
+EarVN1.0*/
+colorferet*/
+lfw*/
+dataset/
+*.zip
+*.tar
+*.rar
+*.md5
+
+# ---- Trained models (share via Releases / external storage) ----
+*.pt
+*.pth
+*.onnx
+
+# ---- Secrets ----
+*.json
+!**/package.json
+.env
+*.key
+kaggle.json
+
+# ---- Python / IDE ----
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.venv/
+venv/
+env/
