@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24713084.svg)](https://doi.org/10.5281/zenodo.24713084)
+
 # Person Identification under Lower-Face Occlusion via Face–Ear Fusion
 
 Reproduction and extension study of person identification under occlusion using **face** and **ear** modalities. The pipeline builds a face baseline (ArcFace), an ear baseline (MobileNetV3-Small trained on EarVN1.0), and combines them with **early / late / mixed fusion**, evaluated as lower-face occlusion increases.
