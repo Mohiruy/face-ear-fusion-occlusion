@@ -42,3 +42,9 @@ __pycache__/
 .venv/
 venv/
 env/
+
+# keep published aggregate results
+!results/stats_pct_75.json
+!results/figures/
+!results/figures/*.png
+!results/per_probe_pct_75_anonymised.csv

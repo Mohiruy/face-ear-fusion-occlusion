@@ -3,13 +3,13 @@
 IDENTIFIKATSIYALASH — MobileNetV3-Small (transfer learning).
 
 Bu skript AMI uchun yozilgan 02_train_mobilenetv3.py bilan BIR XIL
-usulni ishlatadi, faqat: (1) standart epoch soni kamroq (10, chunki
+usulni ishlatadi, faqat: (1) standart epoch soni 20 (chunki
 EarVN1.0 ancha katta va CPU'da sekinroq o'qiydi), (2) chiqish fayllari
 "earvn" nomi bilan saqlanadi — shunday qilib ikkala dataset natijasi
 bir-birini ustidan yozib yubormaydi.
 
 Ishlatilishi:
-    python 02_train_mobilenetv3_earvn.py [--epochs 10] [--batch-size 16]
+    python 02_train_mobilenetv3_earvn.py [--epochs 20] [--batch-size 16]
 """
 
 import argparse
@@ -77,7 +77,7 @@ def evaluate(model, loader, device, criterion):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--epochs", type=int, default=15)
+    parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--lr", type=float, default=1e-4)
     args = parser.parse_args()

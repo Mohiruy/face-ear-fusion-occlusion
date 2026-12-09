@@ -1,0 +1,131 @@
+{
+  "n": 106,
+  "detected": 32,
+  "undetected": 74,
+  "rates": {
+    "face": {
+      "detected": 29,
+      "undetected": 0,
+      "overall": 29,
+      "pct": 27.36,
+      "wilson": [
+        19.78,
+        36.52
+      ]
+    },
+    "ear": {
+      "detected": 13,
+      "undetected": 41,
+      "overall": 54,
+      "pct": 50.94,
+      "wilson": [
+        41.56,
+        60.26
+      ]
+    },
+    "cascade": {
+      "detected": 29,
+      "undetected": 41,
+      "overall": 70,
+      "pct": 66.04,
+      "wilson": [
+        56.6,
+        74.35
+      ]
+    },
+    "fusion": {
+      "detected": 30,
+      "undetected": 41,
+      "overall": 71,
+      "pct": 66.98,
+      "wilson": [
+        57.57,
+        75.2
+      ]
+    }
+  },
+  "paired": {
+    "fusion_vs_cascade": {
+      "first_only": 2,
+      "second_only": 1,
+      "diff_pp": 0.94,
+      "ci_pp": [
+        -1.89,
+        4.72
+      ],
+      "p_exact": 1.0
+    },
+    "cascade_vs_face": {
+      "first_only": 41,
+      "second_only": 0,
+      "diff_pp": 38.68,
+      "ci_pp": [
+        29.25,
+        48.11
+      ],
+      "p_exact": 9.094947017729282e-13
+    },
+    "fusion_vs_ear": {
+      "first_only": 18,
+      "second_only": 1,
+      "diff_pp": 16.04,
+      "ci_pp": [
+        8.49,
+        23.58
+      ],
+      "p_exact": 7.62939453125e-05
+    },
+    "cascade_vs_ear": {
+      "first_only": 19,
+      "second_only": 3,
+      "diff_pp": 15.09,
+      "ci_pp": [
+        6.6,
+        23.58
+      ],
+      "p_exact": 0.0008554458618164062
+    }
+  },
+  "leave_one_out_fusion_minus_cascade_pp": [
+    0.0,
+    0.95,
+    1.9
+  ],
+  "ceilings": {
+    "face_or_ear_on_detected": "32/32",
+    "face_or_ear_overall": "73/106",
+    "cascade_or_fusion_overall": "72/106"
+  },
+  "ear_availability": [
+    {
+      "m": 0,
+      "min": 0,
+      "max": 0,
+      "expected_pct": 27.36
+    },
+    {
+      "m": 19,
+      "min": 0,
+      "max": 19,
+      "expected_pct": 37.29
+    },
+    {
+      "m": 37,
+      "min": 4,
+      "max": 37,
+      "expected_pct": 46.7
+    },
+    {
+      "m": 56,
+      "min": 23,
+      "max": 41,
+      "expected_pct": 56.63
+    },
+    {
+      "m": 74,
+      "min": 41,
+      "max": 41,
+      "expected_pct": 66.04
+    }
+  ]
+}
