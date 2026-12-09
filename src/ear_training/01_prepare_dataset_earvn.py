@@ -12,12 +12,12 @@ ga bo'linadi.
 Diqqat — MUHIM AMALIY QARIOR: to'liq dataset 164 subyekt / 28,412 tasvirdan
 iborat. Bularning barchasida CPU'da (video karta bo'lmagan kompyuterda)
 o'qitish soatlab vaqt olishi mumkin. Shuning uchun standart holatda har bir
-subyektdan ENG KO'PI BILAN 30 ta tasvir olinadi (--max-per-class bilan
+subyektdan ENG KO'PI BILAN 60 ta tasvir olinadi (--max-per-class bilan
 o'zgartirish mumkin) — bu ham vaqtni oqilona ushlab turadi, ham 164 klassli
 klassifikatsiya uchun yetarli miqdordir.
 
 Ishlatilishi:
-    python 01_prepare_dataset_earvn.py [--max-per-class 30] [--test-ratio 0.2]
+    python 01_prepare_dataset_earvn.py [--max-per-class 60] [--test-ratio 0.2]
 
 (EarVN1.0'ning "Images" papkasi shu skript joylashgan joydan BIR DARAJA
 YUQORIDA deb taxmin qilinadi — ya'ni "EarVN1.0 dataset" papkasida. Agar
@@ -40,7 +40,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--images-dir", default=DEFAULT_IMAGES_DIR,
                          help="EarVN1.0'ning 'Images' papkasi (ichida 001.Ism, 002.Ism, ... bo'lishi kerak)")
-    parser.add_argument("--max-per-class", type=int, default=30,
+    parser.add_argument("--max-per-class", type=int, default=60,
                          help="Har bir subyektdan olinadigan MAKSIMAL tasvir soni (vaqtni tejash uchun)")
     parser.add_argument("--test-ratio", type=float, default=0.2,
                          help="Har bir subyektning qancha qismi TEST uchun ajratilsin (standart: 0.2 = 20%%)")

@@ -1,34 +1,33 @@
 # Results
 
-Headline numbers from the experiments. No data or embeddings are stored here — only the reported metrics.
+Aggregate numbers only. No images, embeddings or identities are stored here.
 
-## 1. Face baseline — LFW, exact lower-face occlusion (400-pair pilot, 10 folds)
+## 1. Paired face+ear set (106 identities), closed-set Rank-1
 
-| Occlusion % | Accuracy | FRR | Undetected pairs |
+| Occlusion (%) | Faces detected | Face only | Ear only | Face-first cascade | Fusion with fallback |
+|---|---|---|---|---|---|
+| 0 | 106/106 | 106/106 | 54/106 | 106/106 | 106/106 |
+| 25 | 106/106 | 106/106 | 54/106 | 106/106 | 106/106 |
+| 50 | 106/106 | 106/106 | 54/106 | 106/106 | 106/106 |
+| 75 | 32/106 | 29/106 | 54/106 | 70/106 | 71/106 |
+
+The 100 % rates at 0–50 % are a protocol artefact: the probe face is an occluded copy of the gallery photograph. The 75 % row is the only one with detection failures, so the decomposition is done there.
+
+At 75 %: ear fallback recovers 41 of the 74 probes without a detected face (cascade versus face: +38.68 pp). Fusion versus cascade: 2 gains, 1 loss, +0.94 pp, 95 % bootstrap interval −1.89 to 4.72, exact McNemar p = 1.00, so no additional fusion benefit is established. Of 35 residual fusion errors, 33 occur without a face detection.
+
+Per-probe correctness flags (shuffled, anonymous): `per_probe_pct_75_anonymised.csv`. Statistics: `stats_pct_75.json`. Figures: `figures/`.
+
+## 2. Ear model (EarVN1.0)
+
+MobileNetV3-Small, ImageNet-initialised; Adam, lr 1e-4, batch 16, 20 epochs, cosine decay; 60 images per identity, 164 identities, 7,872 train / 1,968 held-out (seed 42). Epoch 18 was selected on the same held-out split on which the 55.95 % classification accuracy was measured, so that figure is a model-selection result, not an independent test.
+
+## 3. LFW verification pilot (400 pairs, 10 folds)
+
+| Occlusion (%) | Accuracy (%) | False rejection (%) | Pairs with detection failure |
 |---|---|---|---|
-| 0%  | 99.00% | 1.5%  | 1 / 400 |
-| 25% | 98.25% | 3.0%  | 1 / 400 |
-| 50% | 95.00% | 10.0% | 28 / 400 |
-| 75% | 51.50% | 95.0% | 385 / 400 |
+| 0 | 99.00 | 1.5 | 1/400 |
+| 25 | 98.25 | 3.0 | 1/400 |
+| 50 | 95.00 | 10.0 | 28/400 |
+| 75 | 51.50 | 95.0 | 385/400 |
 
-At 75% occlusion the collapse is driven mainly by **face-detection failure** (385/400 pairs), not by embedding degradation.
-
-## 2. Ear baseline — EarVN1.0
-
-- MobileNetV3-Small, ImageNet-pretrained; Adam, lr 1e-4, batch 16, 20 epochs (best epoch ~18).
-- Per-subject random 80/20 split (seed 42), 60 images/subject → 7872 train / 1968 test.
-- Best test accuracy: **55.9%** (classification). Reported as a slight upper bound: there is no separate validation split, and selection was on the test split.
-
-## 3. Fusion — paired face+ear set (106 subjects, fair full-population protocol)
-
-| Method | Occlusion % | Rank-1 accuracy | n_subjects | n_face_detected |
-|---|---|---|---|---|
-| Ear only | – | 50.94% (54/106) | 106 | 106 |
-| Face only | 0 / 25 / 50% | 100.00% | 106 | 106 |
-| Face only | 75% | 27.36% (29/106) | 106 | 32 |
-| Early / Late / Mixed fusion | 0 / 25 / 50% | 100.00% | 106 | 106 |
-| Early / Late / Mixed fusion | 75% | 66.98% (71/106) | 106 | 32 |
-
-**Reading:** at 75% occlusion, fusion (66.98%) > ear-only (50.94%) > face-only (27.36%). Even though the face was undetected in 74/106 probes, fusion recovered most of them by falling back to the ear modality.
-
-> The 100% at 0/25/50% is a protocol artifact (the probe is an occluded copy of the gallery image), so the main conclusion is drawn from the 75% row.
+Detection failures are treated as non-matches, so the 75 % accuracy of 51.50 % comes mostly from impostor pairs counted as correct rejections. Read it together with the detection-failure and false-rejection columns.
